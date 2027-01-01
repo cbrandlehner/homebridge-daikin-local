@@ -35,4 +35,4 @@ jobs:
           TITLE: ${{ inputs.title }}
           TARGET: ${{ inputs.target }}
           NOTES: ${{ inputs.notes }}
-        run: gh release create "$TAG" --target "$TARGET" --title "$TITLE" --notes "$NOTES"
+        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "$TITLE" --notes "$NOTES"
