@@ -49,7 +49,7 @@ jobs:
         # The default code-scanning suite does not run AlertSuppression.ql, so an
         # inline lgtm or codeql comment never closes a finding. The extra suite
         # adds that query without replacing the default queries.
-        queries: +.github/codeql/alert-suppression.qls
+        queries: +./.github/codeql/alert-suppression.qls
 
     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
     # If this step fails, then you should remove it and run the build manually (see below)
