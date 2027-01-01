@@ -446,8 +446,7 @@ function getLegacyAgent() {
     LEGACY_AGENT = new https.Agent({
       keepAlive: true,
       // Local Daikin/Faikout controllers use self-signed certificates.
-      // codeql[js/disabling-certificate-validation]
-      rejectUnauthorized: false,
+      rejectUnauthorized: false, // lgtm[js/disabling-certificate-validation]
       minVersion: 'TLSv1.2',
       maxVersion: 'TLSv1.2',
       secureOptions: SECURE_OPS,
@@ -464,8 +463,7 @@ function getDefaultAgent() {
     DEFAULT_AGENT = new https.Agent({
       keepAlive: true,
       // Local Daikin/Faikout controllers use self-signed certificates.
-      // codeql[js/disabling-certificate-validation]
-      rejectUnauthorized: false,
+      rejectUnauthorized: false, // lgtm[js/disabling-certificate-validation]
     });
   }
 
@@ -704,8 +702,7 @@ Daikin.prototype = {
       try {
         socket = new this.WebSocket(wsUrl, {
           // Local Daikin/Faikout controllers use self-signed certificates.
-          // codeql[js/disabling-certificate-validation]
-          rejectUnauthorized: false,
+          rejectUnauthorized: false, // lgtm[js/disabling-certificate-validation]
           handshakeTimeout: Math.min(this.deadline, 9000),
         });
       } catch (error) {
