@@ -1,0 +1,38 @@
+name: Create GitHub release
+
+# npm publish (npmpublish.yml) starts when a GitHub release is created.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag name, for example v1.6.3
+        required: true
+        type: string
+      title:
+        description: Release title
+        required: true
+        type: string
+      target:
+        description: Commit SHA or branch the tag points at
+        required: true
+        type: string
+      notes:
+        description: Release notes in Markdown
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          TITLE: ${{ inputs.title }}
+          TARGET: ${{ inputs.target }}
+          NOTES: ${{ inputs.notes }}
+        run: gh release create "$TAG" --target "$TARGET" --title "$TITLE" --notes "$NOTES"
