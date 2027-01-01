@@ -1,0 +1,3 @@
+- description: Honor inline lgtm and codeql suppression comments
+- query: AlertSuppression.ql
+  from: codeql/javascript-queries
