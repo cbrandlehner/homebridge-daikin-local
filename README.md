@@ -71,9 +71,15 @@ Turning swing off is done with the **Oscillate toggle** in the Home app, not via
 **Oscillate visibility in the Home app:**
 Where the Oscillate control appears depends on how HomeKit groups the AC and Fan accessories:
 - **Combined tile:** fan speed may appear when scrolling the tile; Oscillate is often hidden.
-- **Separate tiles:** Oscillate usually appears in the **Settings** view (gear icon) on the AC tile and/or the Fan tile.
+- **Separate tiles:** with fan speed and oscillation also enabled on the AC, the AC tile's detail view shows the fan speed slider and the Oscillate switch. The separate Fan tile can be ignored.
 
-Recommended workaround if Oscillate is missing: leave `disableFan` as `false` (default), then in the Home app long-press the accessory → **Settings** → **Show as Separate Tiles**, and use Oscillate from Settings on either tile. Setting `disableFan` to `true` hides the Fan tile but does not reliably surface fan speed or oscillate in the Home app on all iOS versions.
+Recommended setup (confirmed on iOS 26.5.1):
+- `disableFan`: `false` (keep the Fan service)
+- `enableFanSpeedInSettings`: `true`
+- `enableOscillationInSettings`: `true`
+- In the Home app, long-press the accessory → **Settings** → **Show as Separate Tiles**
+
+Use fan speed and Oscillate from the main AC tile. Setting `disableFan` to `true` hides the Fan tile, and current Home app versions then often show neither fan speed nor Oscillate.
 
 **Separate swing switches (`enableVerticalSwingSwitch`, `enableHorizontalSwingSwitch`):**
 Adds two switches to HomeKit, one per direction, so you can run vertical only, horizontal only, or both. Works with Faikout and with standard Daikin adapters (where each switch sets its own bit of `f_dir`: 1 = vertical, 2 = horizontal, 3 = both) and leaves the other direction unchanged. Optional names: `verticalSwingName`, `horizontalSwingName`.
@@ -230,7 +236,7 @@ If the log shows `403 Forbidden`, the adapter does not recognise the configured 
 Test your registered token using the above requests but using `https` instead of `http`, _e.g._
 ```
 curl --insecure -H "X-Daikin-uuid: 7b9c9a47c9c64ee19063848e67cc7edd" -v "https://192.168.1.88/aircon/get_model_info"
-curl --insecure -H "X-Daikin-uuid: 7b9c9a47c9c64ee19063848e67cc7edd" -v "https://192.168.1.88/skifi/aircon/get_model_info"
+curl --insecure -H "X-Daikin-uuid: 7b9c9a47c9c64ee19063848e67cc7edd" -v "https://192.168.1.88/skyfi/aircon/get_model_info"
 ```
 
 In the configuration file, make sure you specify `https` in the `apiroute` option

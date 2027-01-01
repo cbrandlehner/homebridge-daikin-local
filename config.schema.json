@@ -105,7 +105,7 @@
       },
       "disableFan": {
         "title": "Disable Separate Fan Accessory",
-        "description": "When enabled (true), hides the separate Fan accessory from the Home app main view. The plugin still exposes fan speed and oscillation on the HeaterCooler service, but the Home app may not show these controls on all iOS versions. If Oscillate is hard to find, leave this disabled and show the AC and Fan as separate tiles in HomeKit.",
+        "description": "When enabled (true), hides the separate Fan accessory from the Home app main view. The plugin still exposes fan speed and oscillation on the HeaterCooler service, but current Home app versions often show neither control. Leave this off, keep fan speed and oscillation in the AC settings enabled, then choose Show as Separate Tiles in the Home app. The AC tile detail view then shows both controls, and the Fan tile can be ignored.",
         "type": "boolean",
         "default": false
       },
@@ -241,14 +241,14 @@
       },
       "enableFanSpeedInSettings": {
         "title": "Enable Fan Speed in AC Settings",
-        "description": "When enabled (default), adds a fan speed slider directly in the AC accessory settings for easy access. Disable this if you only want to use the separate Fan accessory for fan speed control.",
+        "description": "When enabled (default), adds a fan speed slider on the AC (HeaterCooler) service. With oscillation in the AC settings also enabled and the separate Fan accessory left on, the slider appears in the AC tile detail view after you choose Show as Separate Tiles in the Home app. The Fan tile can then be ignored.",
         "type": "boolean",
         "default": true,
         "required": false
       },
       "enableOscillationInSettings": {
         "title": "Enable Oscillation in AC Settings",
-        "description": "When enabled (default), exposes oscillation on the HeaterCooler service for the Home app AC settings panel. Visibility depends on HomeKit layout (combined vs separate tiles). The separate Fan accessory always carries oscillate when disableFan is false.",
+        "description": "When enabled (default), exposes Oscillate on the AC (HeaterCooler) service. With fan speed in the AC settings also enabled and the separate Fan accessory left on, the switch appears in the AC tile detail view after you choose Show as Separate Tiles in the Home app. On a combined tile, Oscillate is often hidden. The separate Fan accessory also carries Oscillate while that accessory is enabled.",
         "type": "boolean",
         "default": true,
         "required": false
@@ -371,7 +371,7 @@
         "swingMode",
         {
           "type": "help",
-          "helpvalue": "<div style='background-color: #fff3cd; padding: 10px; border-radius: 5px; margin: 10px 0;'><strong>\ud83d\udca1 Fan Control Options:</strong><br/><br/>1. <strong>In AC Settings</strong>: Adds fan speed and oscillation to the HeaterCooler service (may appear in the AC settings panel depending on your iOS/HomeKit version)<br/><br/>2. <strong>Separate Fan Accessory</strong> (most reliable for Oscillate): Keep <code>disableFan</code> off, then in the Home app choose <strong>Show as Separate Tiles</strong> \u2014 use Oscillate from the Settings (gear) view on the AC or Fan tile<br/><br/><strong>swingMode</strong> sets the direction when oscillate is ON (1 = vertical, 2 = horizontal, 3 = 3D), not on/off.</div>"
+          "helpvalue": "<div style='background-color: #fff3cd; padding: 10px; border-radius: 5px; margin: 10px 0;'><strong>\ud83d\udca1 Fan speed and Oscillate in the Home app (iOS 26):</strong><br/><br/>Leave the separate Fan accessory enabled (<code>disableFan</code> off), and leave <strong>fan speed</strong> and <strong>oscillation</strong> in the AC settings enabled. In the Home app choose <strong>Show as Separate Tiles</strong>. The AC tile detail view then shows the fan speed slider and the Oscillate switch. The Fan tile can be ignored.<br/><br/>A combined tile often shows fan speed when you scroll and hides Oscillate. Hiding the Fan accessory does not reliably show either control.<br/><br/><strong>swingMode</strong> sets the direction when oscillate is ON (1 = vertical, 2 = horizontal, 3 = 3D). It does not turn swing on or off.</div>"
         },
         "enableFanSpeedInSettings",
         "enableOscillationInSettings",
