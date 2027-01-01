@@ -1,8 +1,11 @@
 name: Node.js Package
 
+# `release` does not run when the release was created with the Actions
+# GITHUB_TOKEN. Use workflow_dispatch for that case.
 on:
   release:
     types: [created]
+  workflow_dispatch:
 
 permissions:
   contents: read      # Default, but explicit is good
